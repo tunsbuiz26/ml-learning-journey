@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lộ trình AI Engineer - MB Bank</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --phase1: #00d4ff;
+    --phase2: #7c3aed;
+    --phase3: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1729 50%, #0a0e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 400px; height: 200px;
+    background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 16px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 14px; max-width: 600px; }
+
+  .stats-row {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .stat-icon { font-size: 20px; }
+  .stat-val { font-size: 18px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  .stat-label { font-size: 11px; color: var(--muted); }
+
+  /* MAIN */
+  .main { max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  /* SECTION */
+  .section { margin-bottom: 40px; }
+  .section-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ANALYSIS CARDS */
+  .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+  .analysis-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .analysis-card:hover { border-color: rgba(0,212,255,0.3); }
+  .analysis-card .card-accent {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 14px 14px 0 0;
+  }
+  .analysis-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; margin-top: 4px; }
+  .analysis-card ul { list-style: none; }
+  .analysis-card ul li {
+    font-size: 13px; color: var(--muted);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .analysis-card ul li:last-child { border: none; }
+  .analysis-card ul li::before { content: '→'; color: var(--accent); font-size: 11px; margin-top: 2px; flex-shrink: 0; }
+
+  .obsolete-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700;
+    padding: 1px 7px; border-radius: 4px;
+    margin-left: 4px;
+  }
+  .tag-stable { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .tag-evolving { background: rgba(245,158,11,0.15); color: var(--warn); }
+  .tag-risk { background: rgba(239,68,68,0.15); color: var(--danger); }
+
+  /* PHASES */
+  .phases { display: flex; flex-direction: column; gap: 0; }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+  }
+
+  .phase-timeline {
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 4px;
+  }
+  .phase-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .phase-line {
+    width: 2px; flex: 1; min-height: 20px;
+    background: var(--border);
+    margin: 6px 0;
+  }
+  .phase:last-child .phase-line { display: none; }
+
+  .phase-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    margin-left: 16px;
+    transition: border-color 0.2s;
+  }
+  .phase-content:hover { border-color: rgba(255,255,255,0.15); }
+
+  .phase-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 4px;
+  }
+  .phase-header h3 { font-size: 16px; font-weight: 700; }
+  .phase-duration {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 10px; border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .phase-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+  .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+
+  .task-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .task-item:hover { border-color: rgba(0,212,255,0.4); transform: translateY(-1px); }
+  .task-item.done {
+    border-color: rgba(16,185,129,0.4);
+    background: rgba(16,185,129,0.05);
+  }
+  .task-item.done .task-name { text-decoration: line-through; opacity: 0.6; }
+
+  .task-check {
+    width: 16px; height: 16px; border-radius: 4px;
+    border: 1.5px solid var(--muted);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 6px; font-size: 10px;
+    transition: all 0.2s;
+  }
+  .task-item.done .task-check {
+    background: var(--accent3); border-color: var(--accent3); color: #000;
+  }
+  .task-name { font-size: 12px; font-weight: 600; display: block; margin-bottom: 2px; }
+  .task-sub { font-size: 11px; color: var(--muted); }
+
+  .progress-section { margin-top: 16px; }
+  .progress-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-bar {
+    height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  /* SKILLS MATRIX */
+  .skills-matrix { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .skill-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .skill-chip .skill-name { font-weight: 600; margin-bottom: 4px; }
+  .skill-chip .skill-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-chip .skill-fill { height: 100%; border-radius: 2px; }
+  .skill-chip .skill-meta { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+  /* TIPS */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex; gap: 14px;
+  }
+  .tip-icon { font-size: 24px; flex-shrink: 0; }
+  .tip-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .tip-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER */
+  .footer-note {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px; color: var(--muted);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .footer-note span:first-child { font-size: 18px; flex-shrink: 0; }
+
+  /* TABS */
+  .tab-bar { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 16px; border-radius: 8px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Be Vietnam Pro', sans-serif;
+  }
+  .tab-btn.active {
+    background: rgba(0,212,255,0.1);
+    border-color: rgba(0,212,255,0.4);
+    color: var(--accent);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🎯 Phân tích vị trí</div>
+  <h1>AI Engineer Fresher<br><span>MB Bank · 2025TD924</span></h1>
+  <p>Lộ trình 6–12 tháng dành cho bạn — mới tốt nghiệp, lập trình cơ bản, mục tiêu ứng tuyển có chuẩn bị.</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-icon">⏱️</div>
+      <div>
+        <div class="stat-val">6–12</div>
+        <div class="stat-label">tháng chuẩn bị</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">📚</div>
+      <div>
+        <div class="stat-val">3</div>
+        <div class="stat-label">giai đoạn học</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">🔥</div>
+      <div>
+        <div class="stat-val">Python</div>
+        <div class="stat-label">ngôn ngữ ưu tiên</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">🏦</div>
+      <div>
+        <div class="stat-val">NLP · CV</div>
+        <div class="stat-label">lĩnh vực trọng tâm</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('roadmap')">🗺️ Lộ trình</button>
+    <button class="tab-btn" onclick="switchTab('analysis')">🔍 Phân tích yêu cầu</button>
+    <button class="tab-btn" onclick="switchTab('skills')">💡 Kỹ năng & Mức độ</button>
+    <button class="tab-btn" onclick="switchTab('tips')">🚀 Mẹo ứng tuyển</button>
+  </div>
+
+  <!-- TAB: ROADMAP -->
+  <div id="tab-roadmap" class="tab-content active">
+
+    <div class="section">
+      <div class="section-title">Lộ trình theo giai đoạn</div>
+      <div class="phases">
+
+        <!-- PHASE 1 -->
+        <div class="phase">
+          <div class="phase-timeline">
+            <div class="phase-dot" style="background:rgba(0,212,255,0.15);color:var(--phase1);border:2px solid var(--phase1)">1</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-content" style="border-left: 3px solid var(--phase1)">
+            <div class="phase-header">
+              <h3>🧱 Nền tảng cốt lõi</h3>
+              <span class="phase-duration" style="background:rgba(0,212,255,0.1);color:var(--phase1)">Tháng 1–3</span>
+            </div>
+            <div class="phase-desc">Xây vững Python + toán AI + quy trình ML cơ bản. Đây là bước không thể bỏ qua dù bạn biết cơ bản rồi.</div>
+            <div class="task-grid" id="phase1-tasks">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Python nâng cao</span>
+                <span class="task-sub">OOP, decorator, list comprehension, async</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">NumPy & Pandas</span>
+                <span class="task-sub">Xử lý dữ liệu, vectorization</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Toán AI cơ bản</span>
+                <span class="task-sub">Đại số tuyến tính, xác suất, giải tích</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Scikit-learn</span>
+                <span class="task-sub">SVM, KNN, Random Forest, Clustering</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Git & Git Flow</span>
+                <span class="task-sub">Commit, branch, merge, PR workflow</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Jupyter & Colab</span>
+                <span class="task-sub">EDA, visualization, experiment log</span>
+              </div>
+            </div>
+            <div class="progress-section">
+              <div class="progress-label"><span>Tiến độ phase 1</span><span id="p1-pct">0%</span></div>
+              <div class="progress-bar"><div class="progress-fill" id="p1-bar" style="width:0%;background:var(--phase1)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div class="phase">
+          <div class="phase-timeline">
+            <div class="phase-dot" style="background:rgba(124,58,237,0.15);color:var(--phase2);border:2px solid var(--phase2)">2</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-content" style="border-left: 3px solid var(--phase2)">
+            <div class="phase-header">
+              <h3>🧠 Deep Learning & Chuyên sâu</h3>
+              <span class="phase-duration" style="background:rgba(124,58,237,0.1);color:var(--phase2)">Tháng 4–7</span>
+            </div>
+            <div class="phase-desc">Học PyTorch, các kiến trúc Transformer, thực hành bài toán NLP và Computer Vision — lĩnh vực MB đang làm.</div>
+            <div class="task-grid" id="phase2-tasks">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">PyTorch cơ bản</span>
+                <span class="task-sub">Tensor, autograd, training loop</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">CNN (Computer Vision)</span>
+                <span class="task-sub">ResNet, YOLO, image classification</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Transformer & Attention</span>
+                <span class="task-sub">BERT, ViT, self-attention mechanism</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">NLP cơ bản</span>
+                <span class="task-sub">Text classification, NER, sentiment</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">HuggingFace</span>
+                <span class="task-sub">Pretrained model, fine-tuning</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Docker cơ bản</span>
+                <span class="task-sub">Dockerfile, image, container, volume</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">FastAPI</span>
+                <span class="task-sub">Wrap model thành REST API</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">MLflow</span>
+                <span class="task-sub">Experiment tracking, model registry</span>
+              </div>
+            </div>
+            <div class="progress-section">
+              <div class="progress-label"><span>Tiến độ phase 2</span><span id="p2-pct">0%</span></div>
+              <div class="progress-bar"><div class="progress-fill" id="p2-bar" style="width:0%;background:var(--phase2)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 3 -->
+        <div class="phase">
+          <div class="phase-timeline">
+            <div class="phase-dot" style="background:rgba(16,185,129,0.15);color:var(--phase3);border:2px solid var(--phase3)">3</div>
+          </div>
+          <div class="phase-content" style="border-left: 3px solid var(--phase3)">
+            <div class="phase-header">
+              <h3>🏗️ Production & Portfolio</h3>
+              <span class="phase-duration" style="background:rgba(16,185,129,0.1);color:var(--phase3)">Tháng 8–12</span>
+            </div>
+            <div class="phase-desc">Xây 2–3 project thực tế liên quan Banking/Finance AI, tối ưu model, viết unittest, push GitHub → sẵn sàng ứng tuyển.</div>
+            <div class="task-grid" id="phase3-tasks">
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Project Banking AI</span>
+                <span class="task-sub">Phân loại chứng từ, OCR hóa đơn, chatbot</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Model Optimization</span>
+                <span class="task-sub">Quantization, ONNX export, Pruning</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Unit Test</span>
+                <span class="task-sub">pytest, test coverage cho API & model</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">CI/CD cơ bản</span>
+                <span class="task-sub">GitHub Actions, auto test & deploy</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">GitHub Portfolio</span>
+                <span class="task-sub">README rõ ràng, demo, kết quả số liệu</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this)">
+                <div class="task-check">✓</div>
+                <span class="task-name">Đọc paper AI</span>
+                <span class="task-sub">2–3 paper/tháng, tóm tắt được ý chính</span>
+              </div>
+            </div>
+            <div class="progress-section">
+              <div class="progress-label"><span>Tiến độ phase 3</span><span id="p3-pct">0%</span></div>
+              <div class="progress-bar"><div class="progress-fill" id="p3-bar" style="width:0%;background:var(--phase3)"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /phases -->
+    </div>
+
+  </div><!-- /tab-roadmap -->
+
+  <!-- TAB: ANALYSIS -->
+  <div id="tab-analysis" class="tab-content">
+    <div class="section">
+      <div class="section-title">Phân tích yêu cầu & độ bền theo thời gian</div>
+      <div class="analysis-grid">
+
+        <div class="analysis-card">
+          <div class="card-accent" style="background: var(--accent3)"></div>
+          <h3>✅ Kỹ năng bền vững (5–10 năm)</h3>
+          <ul>
+            <li>Python — ngôn ngữ AI #1, sẽ không đổi <span class="obsolete-tag tag-stable">Bền</span></li>
+            <li>Toán nền (Linear Algebra, Prob, Calculus) — không bao giờ lỗi thời <span class="obsolete-tag tag-stable">Bền</span></li>
+            <li>Tư duy ML: supervised/unsupervised/RL <span class="obsolete-tag tag-stable">Bền</span></li>
+            <li>Git, Docker — chuẩn DevOps toàn ngành <span class="obsolete-tag tag-stable">Bền</span></li>
+            <li>Transformer/Attention — kiến trúc nền của LLM <span class="obsolete-tag tag-stable">Bền</span></li>
+          </ul>
+        </div>
+
+        <div class="analysis-card">
+          <div class="card-accent" style="background: var(--warn)"></div>
+          <h3>⚡ Kỹ năng đang tiến hoá</h3>
+          <ul>
+            <li>FastAPI/Flask — API framework sẽ cập nhật nhưng concept giống nhau <span class="obsolete-tag tag-evolving">Đang đổi</span></li>
+            <li>MLflow/Kubeflow — MLOps tools cạnh tranh nhau, cần cập nhật <span class="obsolete-tag tag-evolving">Đang đổi</span></li>
+            <li>TensorFlow vs PyTorch — PyTorch đang thắng thế <span class="obsolete-tag tag-evolving">Đang đổi</span></li>
+            <li>TritonServer — vẫn dùng nhưng có đối thủ mới (vLLM, TGI) <span class="obsolete-tag tag-evolving">Đang đổi</span></li>
+          </ul>
+        </div>
+
+        <div class="analysis-card">
+          <div class="card-accent" style="background: var(--danger)"></div>
+          <h3>⚠️ Cần xem xét kỹ</h3>
+          <ul>
+            <li>CNN truyền thống — đang bị ViT thay thế một phần <span class="obsolete-tag tag-risk">Cẩn thận</span></li>
+            <li>KNN/SVM độc lập — ít dùng trong production AI lớn <span class="obsolete-tag tag-risk">Cẩn thận</span></li>
+            <li>RNN/LSTM — đã bị Transformer thay thế <span class="obsolete-tag tag-risk">Cẩn thận</span></li>
+            <li>Kubernetes thuần — LLMOps stack đang thay đổi nhanh <span class="obsolete-tag tag-risk">Cẩn thận</span></li>
+          </ul>
+        </div>
+
+        <div class="analysis-card">
+          <div class="card-accent" style="background: var(--accent2)"></div>
+          <h3>🔮 Xu hướng mới nên học thêm</h3>
+          <ul>
+            <li>LLM fine-tuning (LoRA, QLoRA) — đang bùng nổ trong Banking AI</li>
+            <li>RAG (Retrieval Augmented Generation) — chatbot ngân hàng dùng nhiều</li>
+            <li>LangChain/LlamaIndex — framework agentic AI phổ biến</li>
+            <li>vLLM / TGI — inference LLM production thế hệ mới</li>
+            <li>Responsible AI / Explainability — ngân hàng bắt buộc tuân thủ</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SKILLS -->
+  <div id="tab-skills" class="tab-content">
+    <div class="section">
+      <div class="section-title">Mức độ ưu tiên từng kỹ năng (theo JD)</div>
+      <div class="skills-matrix">
+        <div class="skill-chip">
+          <div class="skill-name">Python</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%;background:var(--accent)"></div></div>
+          <div class="skill-meta">⭐ Bắt buộc — học trước tiên</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">PyTorch</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%;background:var(--accent)"></div></div>
+          <div class="skill-meta">⭐ Framework chính của team AI</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">Transformer/Attention</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%;background:var(--accent2)"></div></div>
+          <div class="skill-meta">🔑 Kiến trúc trọng tâm hiện tại</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">FastAPI</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%;background:var(--accent2)"></div></div>
+          <div class="skill-meta">🔑 Deploy model thành service</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">Docker</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%;background:var(--accent2)"></div></div>
+          <div class="skill-meta">🔑 MLOps / DevOps cơ bản</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">NLP / CV</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%;background:var(--accent3)"></div></div>
+          <div class="skill-meta">🎯 Domain MB Bank đang dùng</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">Git & Git Flow</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%;background:var(--accent3)"></div></div>
+          <div class="skill-meta">✅ Teamwork, code review</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">MLflow</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%;background:var(--warn)"></div></div>
+          <div class="skill-meta">📊 Quản lý experiment</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">ONNX / Quantization</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:55%;background:var(--warn)"></div></div>
+          <div class="skill-meta">⚡ Tối ưu model production</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">Kubernetes</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:40%;background:var(--muted)"></div></div>
+          <div class="skill-meta">📌 Biết cơ bản là đủ cho fresher</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">GNN (DGL/PyG)</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:35%;background:var(--muted)"></div></div>
+          <div class="skill-meta">📌 Niche — không ưu tiên cao</div>
+        </div>
+        <div class="skill-chip">
+          <div class="skill-name">gRPC</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:30%;background:var(--muted)"></div></div>
+          <div class="skill-meta">📌 Biết khái niệm là ổn</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: TIPS -->
+  <div id="tab-tips" class="tab-content">
+    <div class="section">
+      <div class="section-title">Mẹo ứng tuyển thực chiến</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">📁</div>
+          <div>
+            <div class="tip-title">Portfolio quan trọng hơn bằng cấp</div>
+            <div class="tip-text">2–3 project trên GitHub với README chi tiết, demo, số liệu cụ thể sẽ nặng hơn GPA. Làm project liên quan Banking: OCR chứng từ, chatbot FAQ ngân hàng, phân loại giao dịch.</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">📄</div>
+          <div>
+            <div class="tip-title">CV cần có số liệu cụ thể</div>
+            <div class="tip-text">Thay vì "xây dựng mô hình NLP", viết "Fine-tuned PhoBERT đạt F1 = 0.89 trên tập 10k câu tiếng Việt". Số liệu thực chứng tỏ bạn thực sự làm, không chỉ học lý thuyết.</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🏆</div>
+          <div>
+            <div class="tip-title">Tham gia Kaggle / Competition</div>
+            <div class="tip-text">Top 20–30% trên Kaggle đã là điểm cộng lớn. Có huy chương càng tốt. Bắt đầu với các competition NLP tiếng Việt (UIT, Vlsp) để phù hợp bối cảnh MB Bank.</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">📖</div>
+          <div>
+            <div class="tip-title">Đọc paper & có thể giải thích</div>
+            <div class="tip-text">MB yêu cầu nghiên cứu paper mới. Hãy thử tóm tắt 1–2 paper/tháng lên blog cá nhân hay LinkedIn. Phỏng vấn sẽ hỏi "gần đây bạn đọc paper gì thú vị?"</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🗣️</div>
+          <div>
+            <div class="tip-title">Chuẩn bị phỏng vấn kỹ thuật</div>
+            <div class="tip-text">Thường hỏi: giải thích Attention mechanism, sự khác biệt CNN vs Transformer, cách tối ưu model chậm, khi nào dùng batch norm. Luyện giải thích bằng tiếng Việt rõ ràng.</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">💼</div>
+          <div>
+            <div class="tip-title">Internship / Part-time AI trước</div>
+            <div class="tip-text">Nếu còn 6+ tháng, hãy thử apply internship AI ở startup hoặc công ty nhỏ trước. Kinh nghiệm thực chiến, dù 3 tháng, cực kỳ có giá trị khi ứng tuyển MB Bank.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>💡</span>
+      <span>MB Bank ưu tiên ứng viên <strong>tốt nghiệp loại Giỏi/Xuất sắc, có giải thưởng, hoặc nghiên cứu khoa học</strong>. Nếu bạn có bất kỳ thành tích nào thời phổ thông hay đại học — hãy đưa vào CV ngay, dù không liên quan trực tiếp đến AI.</span>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      const ids = ['roadmap','analysis','skills','tips'];
+      btn.classList.toggle('active', ids[i] === id);
+    });
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  function toggleTask(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const phases = [
+      { tasks: document.querySelectorAll('#phase1-tasks .task-item'), bar: 'p1-bar', pct: 'p1-pct' },
+      { tasks: document.querySelectorAll('#phase2-tasks .task-item'), bar: 'p2-bar', pct: 'p2-pct' },
+      { tasks: document.querySelectorAll('#phase3-tasks .task-item'), bar: 'p3-bar', pct: 'p3-pct' },
+    ];
+    phases.forEach(p => {
+      const done = [...p.tasks].filter(t => t.classList.contains('done')).length;
+      const pct = Math.round(done / p.tasks.length * 100);
+      document.getElementById(p.bar).style.width = pct + '%';
+      document.getElementById(p.pct).textContent = pct + '%';
+    });
+  }
+</script>
+</body>
+</html>

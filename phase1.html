@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 1 — Lộ trình 6 tuần</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #f7f4ef;
+  --ink: #1a1410;
+  --ink2: #4a4035;
+  --ink3: #8a7a6a;
+  --cream: #ede9e0;
+  --cream2: #e2dcd0;
+  --line: #d5cfc4;
+  --red: #c0392b;
+  --orange: #d4541a;
+  --green: #2d6a4f;
+  --blue: #1a4a7a;
+  --gold: #b8860b;
+  --done-bg: #e8f5ee;
+  --done-border: #2d6a4f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 40px 40px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: 'PHASE 1';
+  position: absolute;
+  right: -10px; top: -10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 120px; font-weight: 800;
+  opacity: 0.04; color: #fff;
+  letter-spacing: -6px; line-height: 1;
+  pointer-events: none;
+}
+.header-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px;
+  color: var(--ink3);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: inline-block;
+  padding: 3px 10px; border-radius: 3px;
+  margin-bottom: 14px;
+  color: #a09080;
+}
+.header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 5vw, 48px);
+  font-weight: 800; line-height: 1.1;
+  margin-bottom: 10px;
+}
+.header h1 em { color: #e8b84b; font-style: normal; }
+.header p { font-size: 14px; color: #a09080; max-width: 500px; line-height: 1.6; }
+
+.meta-strip {
+  display: flex; gap: 0;
+  margin-top: 28px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; overflow: hidden;
+  width: fit-content;
+}
+.meta-item {
+  padding: 10px 20px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+}
+.meta-item:last-child { border: none; }
+.meta-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #e8b84b; }
+.meta-lbl { color: #706050; font-size: 11px; margin-top: 1px; }
+
+/* ── SETUP BOX ── */
+.setup-section {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0 40px 40px;
+  border-bottom: 3px solid #e8b84b;
+}
+.setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.setup-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 16px 18px;
+}
+.setup-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px; font-weight: 700;
+  color: #e8b84b; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.setup-card ul { list-style: none; }
+.setup-card ul li {
+  font-size: 12.5px; color: #c0b0a0;
+  padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex; align-items: flex-start; gap: 8px; line-height: 1.4;
+}
+.setup-card ul li:last-child { border: none; }
+.li-mark { color: #e8b84b; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+.setup-card .cmd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: #7ec8a0;
+  background: rgba(0,0,0,0.3);
+  padding: 2px 7px; border-radius: 3px;
+  display: inline-block; margin-top: 2px;
+}
+
+/* ── MAIN ── */
+.main { max-width: 960px; margin: 0 auto; padding: 36px 24px 60px; }
+
+/* ── WEEK CARD ── */
+.week {
+  margin-bottom: 28px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.week:hover { border-color: var(--ink3); }
+.week.done-week { border-color: var(--done-border); }
+
+.week-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--cream);
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1.5px solid var(--line);
+}
+.week-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--ink3); letter-spacing: 1px;
+  background: var(--cream2);
+  padding: 4px 10px; border-radius: 4px;
+  white-space: nowrap;
+}
+.week-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 700;
+}
+.week-title span { font-size: 12px; font-weight: 400; color: var(--ink3); margin-left: 8px; font-family: 'DM Sans', sans-serif; }
+.week-toggle { font-size: 18px; color: var(--ink3); transition: transform 0.3s; }
+.week.open .week-toggle { transform: rotate(180deg); }
+
+.week-body { display: none; }
+.week.open .week-body { display: block; }
+
+.week-content { padding: 20px 22px; }
+
+/* day schedule */
+.day-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink3); margin: 18px 0 10px;
+}
+.day-label:first-child { margin-top: 0; }
+
+.task-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--cream);
+}
+.task-row:hover { border-color: var(--line); background: var(--cream2); }
+.task-row.done { background: var(--done-bg); border-color: rgba(45,106,79,0.25); }
+.task-row.done .task-main { text-decoration: line-through; opacity: 0.5; }
+
+.task-cb {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 1.5px solid var(--ink3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0; margin-top: 1px;
+  transition: all 0.15s;
+}
+.task-row.done .task-cb { background: var(--green); border-color: var(--green); color: #fff; }
+
+.task-main { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.task-sub { font-size: 11px; color: var(--ink3); margin-top: 2px; line-height: 1.4; }
+.task-sub a { color: var(--blue); text-decoration: none; }
+.task-sub a:hover { text-decoration: underline; }
+
+.task-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink3);
+  background: var(--cream2);
+  padding: 2px 7px; border-radius: 3px;
+  white-space: nowrap; margin-top: 2px;
+}
+
+/* resource pills */
+.res-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.res-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; padding: 4px 11px; border-radius: 20px;
+  text-decoration: none; font-weight: 500;
+  border: 1px solid;
+  transition: opacity 0.15s;
+}
+.res-pill:hover { opacity: 0.75; }
+.res-video { background: rgba(192,57,43,0.08); border-color: rgba(192,57,43,0.3); color: var(--red); }
+.res-docs  { background: rgba(26,74,122,0.08); border-color: rgba(26,74,122,0.3); color: var(--blue); }
+.res-ex    { background: rgba(45,106,79,0.08); border-color: rgba(45,106,79,0.3); color: var(--green); }
+.res-tool  { background: rgba(184,134,11,0.08); border-color: rgba(184,134,11,0.3); color: var(--gold); }
+
+/* progress */
+.week-progress {
+  padding: 12px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+  display: flex; align-items: center; gap: 12px;
+}
+.pbar-wrap { flex: 1; height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.pbar-fill { height: 100%; border-radius: 3px; background: var(--green); transition: width 0.4s; }
+.pbar-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink3); width: 36px; text-align: right; }
+
+/* tip box */
+.tip-box {
+  background: rgba(26,74,122,0.06);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 7px 7px 0;
+  padding: 12px 14px; margin-top: 14px;
+  font-size: 12.5px; color: var(--ink2); line-height: 1.5;
+}
+.tip-box strong { color: var(--blue); }
+
+/* overall progress */
+.overall-bar {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 12px; padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.overall-bar h3 {
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  margin-bottom: 10px; display: flex; justify-content: space-between;
+}
+.overall-bar h3 span { color: var(--green); font-family: 'JetBrains Mono', monospace; }
+.overall-track { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.overall-fill { height: 100%; background: linear-gradient(90deg, var(--green), #52b788); border-radius: 5px; transition: width 0.5s; }
+
+/* section label */
+.sec-label {
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink3);
+  margin: 32px 0 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+/* mini note */
+.mini-note {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 10px; padding: 16px 20px;
+  font-size: 12.5px; line-height: 1.6; color: var(--ink2);
+  margin-bottom: 12px;
+}
+.mini-note strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="header-tag">AI ENGINEER · MB BANK · 2025TD924</div>
+  <h1>Phase 1 — <em>Nền tảng cốt lõi</em><br>Lộ trình 6 tuần</h1>
+  <p>Windows · GPU NVIDIA · 3–4 tiếng/ngày · Học video + đọc docs + thực hành</p>
+  <div class="meta-strip">
+    <div class="meta-item"><div class="meta-val">6</div><div class="meta-lbl">tuần</div></div>
+    <div class="meta-item"><div class="meta-val">~126h</div><div class="meta-lbl">tổng thời gian</div></div>
+    <div class="meta-item"><div class="meta-val">3h30</div><div class="meta-lbl">trung bình/ngày</div></div>
+    <div class="meta-item"><div class="meta-val">1 mini-project</div><div class="meta-lbl">đầu ra cuối phase</div></div>
+  </div>
+</div>
+
+<!-- ══ SETUP ══ -->
+<div class="setup-section">
+  <div class="sec-label" style="color:#a09080;margin-top:28px;margin-bottom:16px">⚙️ Thiết lập môi trường — Làm trước ngày đầu tiên</div>
+  <div class="setup-grid">
+    <div class="setup-card">
+      <h4>🛠️ Công cụ chính</h4>
+      <ul>
+        <li><span class="li-mark">★</span><div><strong>VS Code</strong> — IDE chính, miễn phí, extension Python/Jupyter xuất sắc<br><span class="cmd">code.visualstudio.com</span></div></li>
+        <li><span class="li-mark">★</span><div><strong>Google Colab</strong> — Backup khi cần GPU free, không cần setup<br><span class="cmd">colab.research.google.com</span></div></li>
+        <li><span class="li-mark">◆</span><div><strong>Jupyter Notebook</strong> — chạy local, tích hợp trong VS Code</div></li>
+        <li><span class="li-mark">◆</span><div><strong>Git + GitHub Desktop</strong> — quản lý code, bắt đầu tập từ ngày 1</div></li>
+      </ul>
+    </div>
+    <div class="setup-card">
+      <h4>🐍 Cài Python (Windows + GPU)</h4>
+      <ul>
+        <li><span class="li-mark">1</span><div>Cài <strong>Anaconda</strong> hoặc <strong>Miniconda</strong> (không cài Python trực tiếp)<br><span class="cmd">conda create -n ml python=3.11</span></div></li>
+        <li><span class="li-mark">2</span><div>Cài CUDA Toolkit tương ứng driver GPU<br><span class="cmd">nvidia-smi</span> để xem version</div></li>
+        <li><span class="li-mark">3</span><div>Cài thư viện cơ bản<br><span class="cmd">pip install numpy pandas matplotlib scikit-learn jupyter</span></div></li>
+        <li><span class="li-mark">4</span><div>Extension VS Code: Python, Pylance, Jupyter, GitLens</div></li>
+      </ul>
+    </div>
+    <div class="setup-card">
+      <h4>📚 Tài liệu bookmark ngay</h4>
+      <ul>
+        <li><span class="li-mark">▸</span><div><strong>Python Docs</strong> — docs.python.org/3</div></li>
+        <li><span class="li-mark">▸</span><div><strong>NumPy Docs</strong> — numpy.org/doc</div></li>
+        <li><span class="li-mark">▸</span><div><strong>Pandas Docs</strong> — pandas.pydata.org</div></li>
+        <li><span class="li-mark">▸</span><div><strong>Scikit-learn User Guide</strong> — scikit-learn.org/stable/user_guide</div></li>
+        <li><span class="li-mark">▸</span><div><strong>Kaggle Learn</strong> — kaggle.com/learn (miễn phí, có bài tập)</div></li>
+      </ul>
+    </div>
+    <div class="setup-card">
+      <h4>🇻🇳 Kênh tiếng Việt uy tín</h4>
+      <ul>
+        <li><span class="li-mark">▸</span><div><strong>AIVIVN Blog</strong> — aivivn.com — bài viết ML/DL tiếng Việt chất lượng cao</div></li>
+        <li><span class="li-mark">▸</span><div><strong>Khanh's Blog</strong> — phamdinhkhanh.github.io — giải thích sâu, có code</div></li>
+        <li><span class="li-mark">▸</span><div><strong>Machine Learning Cơ Bản</strong> — machinelearningcoban.com — toán ML rất rõ</div></li>
+        <li><span class="li-mark">▸</span><div><strong>YouTube: Kho Học AI</strong> — video tiếng Việt về Python & ML</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <div class="overall-bar">
+    <h3>Tiến độ tổng Phase 1 <span id="overall-pct">0%</span></h3>
+    <div class="overall-track"><div class="overall-fill" id="overall-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- ═══ TUẦN 1 ═══ -->
+  <div class="week open" id="w1">
+    <div class="week-header" onclick="toggleWeek('w1')">
+      <div class="week-num">TUẦN 01</div>
+      <div class="week-title">Python nâng cao 🐍 <span>— Đủ để viết code ML sạch</span></div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="week-content">
+
+        <div class="day-label">Ngày 1–2 · Python OOP & Cấu trúc dữ liệu</div>
+
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Class, Object, Inheritance, Magic methods</div><div class="task-sub">Video: "Python OOP Tutorial" – Corey Schafer (YouTube, miễn phí) · ~2h</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">List/Dict comprehension, lambda, map/filter</div><div class="task-sub">Thực hành: viết 10 bài tập trên <a href="https://leetcode.com" target="_blank">LeetCode Easy</a> bằng Python</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+
+        <div class="day-label">Ngày 3–4 · Python nâng cao thực dụng</div>
+
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Decorator, Context Manager, Generator</div><div class="task-sub">Docs: <a href="https://realpython.com/primer-on-python-decorators/" target="_blank">realpython.com/primer-on-python-decorators</a></div></div>
+          <div class="task-time">1h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Exception handling, logging, virtual environment</div><div class="task-sub">Biết dùng try/except/finally đúng cách trong ML pipeline</div></div>
+          <div class="task-time">1h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Type hints & docstring chuẩn</div><div class="task-sub">Quan trọng cho code ML production — MB Bank yêu cầu code sạch</div></div>
+          <div class="task-time">45m</div>
+        </div>
+
+        <div class="day-label">Ngày 5–6 · Git thực hành từ ngày đầu</div>
+
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Git cơ bản: init, add, commit, push, pull</div><div class="task-sub">Video: "Git Tutorial for Beginners" – Tech With Tim · Tạo repo đầu tiên trên GitHub</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Git branch, merge, .gitignore</div><div class="task-sub">Từ giờ: mọi code bạn viết đều push lên GitHub — tạo thói quen ngay</div></div>
+          <div class="task-time">1h</div>
+        </div>
+
+        <div class="day-label">Ngày 7 · Ôn tập + Mini challenge</div>
+
+        <div class="task-row" onclick="toggleTask(this,'w1')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Viết class DataProcessor xử lý file CSV</div><div class="task-sub">Dùng OOP + type hints + exception handling + push lên GitHub</div></div>
+          <div class="task-time">2h</div>
+        </div>
+
+        <div class="res-row">
+          <a class="res-pill res-video" href="https://www.youtube.com/c/Coreyms" target="_blank">▶ Corey Schafer Python</a>
+          <a class="res-pill res-video" href="https://www.youtube.com/@TechWithTim" target="_blank">▶ Tech With Tim Git</a>
+          <a class="res-pill res-docs" href="https://realpython.com" target="_blank">📖 Real Python</a>
+          <a class="res-pill res-ex" href="https://leetcode.com/problemset/?difficulty=EASY&topicSlugs=array" target="_blank">💻 LeetCode Easy Array</a>
+        </div>
+        <div class="tip-box"><strong>💡 Tip tuần 1:</strong> Đừng học Python từ đầu như người mới — bạn đã biết cơ bản. Tập trung vào OOP + decorator vì ML code luôn dùng class và wrapper pattern. Dành 30 phút cuối mỗi ngày để commit code lên GitHub.</div>
+      </div>
+      <div class="week-progress">
+        <div style="font-size:11px;color:var(--ink3);width:80px">Tuần 1</div>
+        <div class="pbar-wrap"><div class="pbar-fill" id="w1-bar" style="width:0%"></div></div>
+        <div class="pbar-pct" id="w1-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TUẦN 2 ═══ -->
+  <div class="week" id="w2">
+    <div class="week-header" onclick="toggleWeek('w2')">
+      <div class="week-num">TUẦN 02</div>
+      <div class="week-title">NumPy & Pandas 📊 <span>— Xương sống xử lý dữ liệu ML</span></div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="week-content">
+
+        <div class="day-label">Ngày 1–3 · NumPy — Tư duy vectorized</div>
+
+        <div class="task-row" onclick="toggleTask(this,'w2')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">ndarray, shape, dtype, indexing, slicing</div><div class="task-sub">Kaggle Learn: "Python" course + NumPy quickstart tutorial · numpy.org/doc/stable/user/quickstart</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w2')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Broadcasting, vectorization — tư duy quan trọng nhất</div><div class="task-sub">Hiểu broadcasting = viết ML code nhanh gấp 10x so với dùng vòng lặp</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w2')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Linear algebra với NumPy: dot, matmul, inv, eig</div><div class="task-sub">Đây chính là toán AI — làm bài tập tính PCA bằng tay với NumPy</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+
+        <div class="day-label">Ngày 4–5 · Pandas — Xử lý data thực tế</div>
+
+        <div class="task-row" onclick="toggleTask(this,'w2')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">DataFrame, Series, read_csv, groupby, merge, pivot</div><div class="task-sub">Kaggle Learn: "Pandas" course (miễn phí, có grading) — 4 tiếng là xong</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w2')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Xử lý missing value, outlier, data cleaning</div><div class="task-sub">Kỹ năng thực tế — data thật lúc nào cũng bẩn</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+
+        <div class="day-label">Ngày 6–7 · Matplotlib & Seaborn + EDA project</div>
+
+        <div class="task-row" onclick="toggleTask(this,'w2')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Vẽ biểu đồ: line, bar, scatter, heatmap, histogram</div><div class="task-sub">Biết visualize data là kỹ năng thiết yếu để debug model và trình bày kết quả</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w2')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Mini project: EDA dataset Titanic hoặc Housing Price</div><div class="task-sub">Download từ Kaggle, làm EDA đầy đủ: thống kê, visualize, nhận xét · Push lên GitHub</div></div>
+          <div class="task-time">3h</div>
+        </div>
+
+        <div class="res-row">
+          <a class="res-pill res-ex" href="https://www.kaggle.com/learn/pandas" target="_blank">💻 Kaggle Learn Pandas</a>
+          <a class="res-pill res-docs" href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank">📖 NumPy Quickstart</a>
+          <a class="res-pill res-ex" href="https://www.kaggle.com/c/titanic/data" target="_blank">📦 Dataset Titanic</a>
+          <a class="res-pill res-video" href="https://www.youtube.com/watch?v=vmEHCJofslg" target="_blank">▶ Pandas Tutorial – Keith</a>
+        </div>
+        <div class="tip-box"><strong>💡 Tip tuần 2:</strong> Khi học NumPy, luôn hỏi "tôi có thể làm cái này không dùng vòng lặp không?". Tư duy vectorized là khác biệt lớn nhất giữa code ML chậm và nhanh. Dataset Titanic nhỏ nhưng đủ mọi loại vấn đề data thực tế.</div>
+      </div>
+      <div class="week-progress">
+        <div style="font-size:11px;color:var(--ink3);width:80px">Tuần 2</div>
+        <div class="pbar-wrap"><div class="pbar-fill" id="w2-bar" style="width:0%"></div></div>
+        <div class="pbar-pct" id="w2-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TUẦN 3 ═══ -->
+  <div class="week" id="w3">
+    <div class="week-header" onclick="toggleWeek('w3')">
+      <div class="week-num">TUẦN 03</div>
+      <div class="week-title">Toán AI cơ bản 📐 <span>— Đủ để hiểu, không cần quá sâu</span></div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="week-content">
+
+        <div class="day-label">Ngày 1–2 · Đại số tuyến tính</div>
+        <div class="task-row" onclick="toggleTask(this,'w3')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Vector, matrix, phép nhân ma trận, transpose</div><div class="task-sub">Video: 3Blue1Brown "Essence of Linear Algebra" Ep.1–5 · YouTube (cực đẹp, trực quan)</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w3')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Eigenvalue, SVD — nền tảng của PCA và nhiều model</div><div class="task-sub">Blog: machinelearningcoban.com/math/ — tiếng Việt, rất rõ</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+
+        <div class="day-label">Ngày 3 · Xác suất & thống kê</div>
+        <div class="task-row" onclick="toggleTask(this,'w3')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Phân phối xác suất, Bayes theorem, MLE</div><div class="task-sub">Quan trọng để hiểu Naive Bayes, Logistic Regression, Gaussian Mixture</div></div>
+          <div class="task-time">2h</div>
+        </div>
+
+        <div class="day-label">Ngày 4–5 · Giải tích & Gradient Descent</div>
+        <div class="task-row" onclick="toggleTask(this,'w3')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Đạo hàm, chain rule, partial derivative</div><div class="task-sub">Video: 3Blue1Brown "Calculus" Ep.1–4 · Đây là toán nền của backprop</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w3')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Gradient Descent từ đầu bằng NumPy</div><div class="task-sub">Code tay linear regression với gradient descent — không dùng sklearn · Push GitHub</div></div>
+          <div class="task-time">2.5h</div>
+        </div>
+
+        <div class="day-label">Ngày 6–7 · Thực hành tổng hợp</div>
+        <div class="task-row" onclick="toggleTask(this,'w3')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Code Linear Regression + Logistic Regression từ đầu</div><div class="task-sub">Không dùng sklearn — dùng NumPy thuần · Hiểu từng dòng toán đằng sau</div></div>
+          <div class="task-time">3h</div>
+        </div>
+
+        <div class="res-row">
+          <a class="res-pill res-video" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank">▶ 3B1B Linear Algebra</a>
+          <a class="res-pill res-video" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank">▶ 3B1B Calculus</a>
+          <a class="res-pill res-docs" href="https://machinelearningcoban.com/math/" target="_blank">📖 ML Cơ Bản (Toán)</a>
+        </div>
+        <div class="tip-box"><strong>💡 Tip tuần 3:</strong> Đừng cố học toán như học đại học — bạn cần hiểu đủ để code, không cần chứng minh theorem. Video 3Blue1Brown là cách học trực quan nhất thế giới hiện tại. Coding gradient descent bằng tay là bài quan trọng nhất tuần này.</div>
+      </div>
+      <div class="week-progress">
+        <div style="font-size:11px;color:var(--ink3);width:80px">Tuần 3</div>
+        <div class="pbar-wrap"><div class="pbar-fill" id="w3-bar" style="width:0%"></div></div>
+        <div class="pbar-pct" id="w3-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TUẦN 4 ═══ -->
+  <div class="week" id="w4">
+    <div class="week-header" onclick="toggleWeek('w4')">
+      <div class="week-num">TUẦN 04</div>
+      <div class="week-title">Scikit-learn & ML Pipeline 🔬 <span>— Supervised learning thực chiến</span></div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="week-content">
+
+        <div class="day-label">Ngày 1–2 · Supervised Learning cơ bản</div>
+        <div class="task-row" onclick="toggleTask(this,'w4')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Linear/Logistic Regression với sklearn</div><div class="task-sub">Kaggle Learn: "Intro to Machine Learning" — 3h là xong cả course</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w4')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Decision Tree, Random Forest, Gradient Boosting</div><div class="task-sub">Kaggle Learn: "Intermediate Machine Learning" — focus vào XGBoost</div></div>
+          <div class="task-time">2h</div>
+        </div>
+
+        <div class="day-label">Ngày 3 · Evaluation Metrics</div>
+        <div class="task-row" onclick="toggleTask(this,'w4')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Accuracy, Precision, Recall, F1, ROC-AUC, Confusion Matrix</div><div class="task-sub">Quan trọng: biết khi nào dùng metric nào — ngân hàng quan tâm Recall (fraud detection)</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+
+        <div class="day-label">Ngày 4 · Unsupervised Learning</div>
+        <div class="task-row" onclick="toggleTask(this,'w4')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">K-Means Clustering, PCA, t-SNE</div><div class="task-sub">Visualize clustering kết quả với Matplotlib · JD MB Bank mention "Clustering"</div></div>
+          <div class="task-time">2h</div>
+        </div>
+
+        <div class="day-label">Ngày 5 · SVM & KNN</div>
+        <div class="task-row" onclick="toggleTask(this,'w4')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">SVM kernel trick, KNN distance metrics</div><div class="task-sub">JD mention cả hai — biết dùng sklearn + hiểu khi nào nên dùng</div></div>
+          <div class="task-time">1.5h</div>
+        </div>
+
+        <div class="day-label">Ngày 6–7 · End-to-end ML Pipeline</div>
+        <div class="task-row" onclick="toggleTask(this,'w4')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Cross-validation, hyperparameter tuning, Pipeline object</div><div class="task-sub">sklearn Pipeline giúp code gọn và tránh data leakage — kỹ năng production</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w4')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Kaggle competition đầu tiên: Titanic Survival Prediction</div><div class="task-sub">Submit ít nhất 1 lần, đọc top notebooks, học từ người khác · Push code GitHub</div></div>
+          <div class="task-time">3h</div>
+        </div>
+
+        <div class="res-row">
+          <a class="res-pill res-ex" href="https://www.kaggle.com/learn/intro-to-machine-learning" target="_blank">💻 Kaggle: Intro to ML</a>
+          <a class="res-pill res-ex" href="https://www.kaggle.com/learn/intermediate-machine-learning" target="_blank">💻 Kaggle: Intermediate ML</a>
+          <a class="res-pill res-docs" href="https://scikit-learn.org/stable/user_guide.html" target="_blank">📖 sklearn User Guide</a>
+          <a class="res-pill res-ex" href="https://www.kaggle.com/c/titanic" target="_blank">🏆 Kaggle Titanic</a>
+        </div>
+        <div class="tip-box"><strong>💡 Tip tuần 4:</strong> Kaggle Learn là nguồn tốt nhất để học sklearn nhanh — mỗi bài có grader chạy ngay trên browser. Khi làm Titanic, đừng cố top leaderboard — mục tiêu là hiểu full pipeline: EDA → feature engineering → train → evaluate → submit.</div>
+      </div>
+      <div class="week-progress">
+        <div style="font-size:11px;color:var(--ink3);width:80px">Tuần 4</div>
+        <div class="pbar-wrap"><div class="pbar-fill" id="w4-bar" style="width:0%"></div></div>
+        <div class="pbar-pct" id="w4-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TUẦN 5 ═══ -->
+  <div class="week" id="w5">
+    <div class="week-header" onclick="toggleWeek('w5')">
+      <div class="week-num">TUẦN 05</div>
+      <div class="week-title">Jupyter · Notebook · Experiment Tracking 🧪 <span>— Làm việc như engineer thật</span></div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="week-content">
+
+        <div class="day-label">Ngày 1–2 · Jupyter & VS Code nâng cao</div>
+        <div class="task-row" onclick="toggleTask(this,'w5')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Jupyter shortcut, magic commands (%timeit, %%capture)</div><div class="task-sub">Profiling code với %timeit · Biết dùng nbconvert để export notebook → script</div></div>
+          <div class="task-time">1h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w5')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Cấu trúc project ML chuẩn</div><div class="task-sub">data/ · notebooks/ · src/ · models/ · README.md — tập cấu trúc thư mục như production</div></div>
+          <div class="task-time">1h</div>
+        </div>
+
+        <div class="day-label">Ngày 3–4 · Git nâng cao & GitHub</div>
+        <div class="task-row" onclick="toggleTask(this,'w5')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Git Flow: feature branch, pull request, code review</div><div class="task-sub">Tạo project riêng, tập workflow: tạo branch → commit → PR → merge</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w5')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">README chuẩn, .gitignore cho ML project</div><div class="task-sub">README tốt = portfolio tốt — thêm: mô tả, cách chạy, kết quả, hình ảnh</div></div>
+          <div class="task-time">1h</div>
+        </div>
+
+        <div class="day-label">Ngày 5 · Môi trường ảo & dependency management</div>
+        <div class="task-row" onclick="toggleTask(this,'w5')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">conda env, requirements.txt, pip freeze</div><div class="task-sub">Biết tạo và quản lý môi trường — quan trọng để reproduce kết quả</div></div>
+          <div class="task-time">1h</div>
+        </div>
+
+        <div class="day-label">Ngày 6–7 · Tổng hợp: Refactor project tuần 4</div>
+        <div class="task-row" onclick="toggleTask(this,'w5')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Biến Titanic notebook thành project có cấu trúc chuẩn</div><div class="task-sub">Tách code thành modules: data_loader.py, preprocessor.py, trainer.py, evaluator.py</div></div>
+          <div class="task-time">3h</div>
+        </div>
+
+        <div class="res-row">
+          <a class="res-pill res-video" href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank">▶ Git & GitHub – freeCodeCamp</a>
+          <a class="res-pill res-docs" href="https://docs.conda.io/en/latest/miniconda.html" target="_blank">📖 Miniconda Docs</a>
+          <a class="res-pill res-tool" href="https://code.visualstudio.com/docs/python/jupyter-support" target="_blank">🛠 VS Code Jupyter Guide</a>
+        </div>
+        <div class="tip-box"><strong>💡 Tip tuần 5:</strong> Tuần này dễ bị bỏ qua vì không "exciting" như train model — nhưng đây là kỹ năng phân biệt bạn với 90% ứng viên fresher khác. MB Bank sẽ nhìn vào cách bạn tổ chức code, không chỉ kết quả model.</div>
+      </div>
+      <div class="week-progress">
+        <div style="font-size:11px;color:var(--ink3);width:80px">Tuần 5</div>
+        <div class="pbar-wrap"><div class="pbar-fill" id="w5-bar" style="width:0%"></div></div>
+        <div class="pbar-pct" id="w5-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TUẦN 6 ═══ -->
+  <div class="week" id="w6">
+    <div class="week-header" onclick="toggleWeek('w6')">
+      <div class="week-num">TUẦN 06</div>
+      <div class="week-title">Mini Project tổng hợp 🏦 <span>— Banking AI · Portfolio đầu tiên</span></div>
+      <div class="week-toggle">▾</div>
+    </div>
+    <div class="week-body">
+      <div class="week-content">
+
+        <div class="mini-note">
+          <strong>🎯 Mục tiêu tuần 6:</strong> Hoàn thành 1 project end-to-end liên quan Banking/Finance, có thể nói chuyện về nó trong phỏng vấn. Chọn 1 trong 2 đề sau (đề 1 dễ hơn, đề 2 ấn tượng hơn).
+        </div>
+
+        <div class="day-label">Đề 1 (dễ hơn): Credit Risk Prediction</div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Download dataset: German Credit Risk (Kaggle)</div><div class="task-sub">Bài toán phân loại: khách hàng này có khả năng trả nợ không?</div></div>
+          <div class="task-time">30m</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">EDA đầy đủ: thống kê, visualize, nhận xét</div><div class="task-sub">Tìm correlation, phân phối feature, missing values</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Feature engineering + train ít nhất 3 model</div><div class="task-sub">Logistic Regression, Random Forest, XGBoost — so sánh F1 score và ROC-AUC</div></div>
+          <div class="task-time">3h</div>
+        </div>
+
+        <div class="day-label">Đề 2 (ấn tượng hơn): Transaction Anomaly Detection</div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Dataset: Credit Card Fraud Detection (Kaggle, 284k rows)</div><div class="task-sub">Bài toán thực tế MB Bank đang làm — phát hiện giao dịch gian lận</div></div>
+          <div class="task-time">30m</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Xử lý imbalanced data: SMOTE, class_weight</div><div class="task-sub">Dataset cực mất cân bằng (0.17% fraud) — đây là thách thức thực tế</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Train + optimize: focus Recall (bắt được nhiều fraud nhất)</div><div class="task-sub">Giải thích tại sao chọn Recall > Precision trong fraud detection → câu phỏng vấn hay</div></div>
+          <div class="task-time">3h</div>
+        </div>
+
+        <div class="day-label">Ngày 5–7 · Hoàn thiện project</div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Viết README chuyên nghiệp với kết quả số liệu cụ thể</div><div class="task-sub">Thêm: Problem statement, approach, results (F1=X, AUC=Y), limitations, future work</div></div>
+          <div class="task-time">2h</div>
+        </div>
+        <div class="task-row" onclick="toggleTask(this,'w6')">
+          <div class="task-cb">✓</div>
+          <div><div class="task-main">Tổng kết Phase 1: viết learning notes</div><div class="task-sub">Ghi lại những gì đã học, điểm yếu cần bổ sung, sẵn sàng bước vào Phase 2</div></div>
+          <div class="task-time">1h</div>
+        </div>
+
+        <div class="res-row">
+          <a class="res-pill res-ex" href="https://www.kaggle.com/datasets/uciml/german-credit/data" target="_blank">📦 German Credit Dataset</a>
+          <a class="res-pill res-ex" href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud" target="_blank">📦 Credit Card Fraud Dataset</a>
+          <a class="res-pill res-docs" href="https://imbalanced-learn.org/stable/" target="_blank">📖 imbalanced-learn docs</a>
+        </div>
+        <div class="tip-box"><strong>💡 Tip tuần 6:</strong> Chọn Đề 2 nếu bạn muốn ấn tượng hơn trong phỏng vấn — "Tôi đã làm fraud detection với 284k giao dịch thực tế, xử lý imbalanced data bằng SMOTE" nghe convincing hơn nhiều. Kết quả không cần xuất sắc — quan trọng là bạn hiểu và giải thích được từng quyết định.</div>
+      </div>
+      <div class="week-progress">
+        <div style="font-size:11px;color:var(--ink3);width:80px">Tuần 6</div>
+        <div class="pbar-wrap"><div class="pbar-fill" id="w6-bar" style="width:0%"></div></div>
+        <div class="pbar-pct" id="w6-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleWeek(id) {
+  const w = document.getElementById(id);
+  w.classList.toggle('open');
+}
+
+function toggleTask(el, weekId) {
+  el.classList.toggle('done');
+  updateProgress(weekId);
+  updateOverall();
+}
+
+function updateProgress(weekId) {
+  const tasks = document.querySelectorAll(`#${weekId} .task-row`);
+  const done = [...tasks].filter(t => t.classList.contains('done')).length;
+  const pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+  document.getElementById(`${weekId}-bar`).style.width = pct + '%';
+  document.getElementById(`${weekId}-pct`).textContent = pct + '%';
+  const week = document.getElementById(weekId);
+  if (pct === 100) week.classList.add('done-week');
+  else week.classList.remove('done-week');
+}
+
+function updateOverall() {
+  const allTasks = document.querySelectorAll('.task-row');
+  const done = [...allTasks].filter(t => t.classList.contains('done')).length;
+  const pct = Math.round(done / allTasks.length * 100);
+  document.getElementById('overall-fill').style.width = pct + '%';
+  document.getElementById('overall-pct').textContent = pct + '%';
+}
+</script>
+</body>
+</html>
