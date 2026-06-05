@@ -10,20 +10,17 @@ class Employee:
   def apply_raise(self):
     self.pay = int(self.pay * self.raise_amount)
 
+class Developer(Employee):
+  pass
 
 
-
-emp_1 = Employee('tuan','nguyen',5000)
-emp_2 = Employee('thao','thu',3000)
+dev_1 = Developer('tuan','nguyen',5000)
+dev_2 = Developer('thao','thu',3000)
 
 # print(emp_1)
 # print(emp_2)
 
-# print(emp_1.email)
-# print(emp_2.email)
+print(dev_1.email)
+print(dev_2.email)
  
 # print(emp_1.fullname())
-
-print(Employee.raise_amount)
-print(emp_1.raise_amount) 
-print(emp_2.raise_amount)
